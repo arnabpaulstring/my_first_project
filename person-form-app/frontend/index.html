@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Person Form</title>
+  <style>
+    body { font-family: Arial; margin: 40px; }
+    form { width: 300px; margin: auto; display: flex; flex-direction: column; gap: 10px; }
+    input, button { padding: 8px; border-radius: 6px; border: 1px solid #ccc; }
+    button { background: #4CAF50; color: white; border: none; cursor: pointer; }
+    button:hover { background: #45a049; }
+  </style>
+</head>
+<body>
+  <h2>Enter Details</h2>
+  <form id="personForm">
+    <input type="text" id="name" placeholder="Name" required />
+    <input type="number" id="age" placeholder="Age" required />
+    <input type="date" id="dob" required />
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    document.getElementById("personForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = {
+        name: document.getElementById("name").value,
+        age: document.getElementById("age").value,
+        dateOfBirth: document.getElementById("dob").value
+      };
+      await fetch("http://localhost:8080/api/persons", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      alert("Person saved!");
+    });
+  </script>
+</body>
+</html>
